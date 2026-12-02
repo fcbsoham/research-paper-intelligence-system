@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "description": "Synthetic evaluation corpus written for this project (4 short original texts). Not real papers. Relevance judgments are manual: a retrieved chunk is relevant when it contains the evidence phrase (case/whitespace-insensitive).",
+ "papers": [
+  {
+   "paper_id": "dpr",
+   "title": "Dense Passage Retrieval: A Short Overview",
+   "authors": [
+    "A. Example",
+    "B. Sample"
+   ],
+   "pages": [
+    "Dense retrieval represents queries and passages as vectors in a shared embedding space. Relevance is scored by the inner product between the two vectors, so the nearest passages to a query are returned as candidates. This contrasts with sparse methods such as BM25, which depend on exact word overlap between the query and the document.\n\nA dual encoder architecture uses two separate neural networks, one for questions and one for passages. Because passage vectors do not depend on the query, they can be computed once offline and stored in an index. At query time only the question must be encoded, which keeps latency low.\n\nTraining relies on contrastive learning. Each question is paired with a positive passage, and the other positive passages in the same batch serve as in-batch negatives for free. Adding hard negatives retrieved by BM25 typically improves the quality of the learned space.",
+    "Exact nearest neighbor search compares the query with every stored vector, which is simple and precise for collections of up to a few hundred thousand passages. Larger collections usually switch to approximate indexes such as HNSW graphs or inverted file lists with product quantization, trading a small amount of recall for large speedups.\n\nDense retrievers can fail on rare entity names and exact identifiers, since these tokens may be poorly represented in the embedding space. Hybrid systems therefore combine dense scores with sparse scores, often through a weighted sum or reciprocal rank fusion.\n\nChunk length matters in practice. Passages that are too long dilute the meaning of the embedding, while passages that are too short lose the context needed to answer a question. Many systems choose chunks of a few hundred words with some overlap between neighbors."
+   ]
+  },
+  {
+   "paper_id": "attn",
+   "title": "Self-Attention and the Transformer: A Primer",
+   "authors": [
+    "C. Example"
+   ],
+   "pages": [
+    "Self-attention lets every position in a sequence gather information from every other position in a single step. For each token the model computes a query, a key and a value vector through learned linear projections. The attention weights come from comparing the query of a token with the keys of all tokens.\n\nThe comparison is a dot product that is divided by the square root of the key dimension. This scaling keeps the scores from growing large, which would push the softmax into regions with extremely small gradients. The softmax output is then used to take a weighted average of the value vectors.\n\nMulti-head attention runs several attention operations in parallel, each with its own projections. Different heads can specialize in different relations, such as nearby words or long-range dependencies, and their outputs are concatenated and projected back to the model dimension.",
+    "Because attention itself ignores word order, the model needs positional information. The original design adds fixed sinusoidal encodings to the token embeddings, while many later models learn the position vectors or use rotary schemes that rotate queries and keys.\n\nEach transformer layer wraps its sublayers with residual connections and layer normalization. The residual path lets gradients flow directly through deep stacks, and normalization stabilizes the activations during training.\n\nThe cost of full self-attention grows quadratically with sequence length because every token attends to every other token. Long-context variants reduce this with sparse patterns, sliding windows or low-rank approximations of the attention matrix."
+   ]
+  },
+  {
+   "paper_id": "reg",
+   "title": "Regularization Techniques for Deep Neural Networks",
+   "authors": [
+    "D. Sample",
+    "E. Example"
+   ],
+   "pages": [
+    "Overfitting occurs when a network memorizes the training examples instead of learning patterns that generalize. It shows up as a growing gap between training loss, which keeps falling, and validation loss, which stops improving or rises. Regularization refers to methods that reduce this gap.\n\nDropout randomly sets a fraction of the activations to zero during each training step. This prevents units from relying on specific partners and behaves like training a large ensemble of thinned networks. At test time all units are active and activations are rescaled to compensate.\n\nWeight decay adds a penalty proportional to the squared magnitude of the weights to the loss. Smaller weights give smoother functions, which tend to generalize better. In adaptive optimizers it is better applied as a decoupled update rather than as part of the gradient.",
+    "Early stopping monitors the validation loss and halts training when it has not improved for a set number of epochs, called the patience. The checkpoint with the best validation score is then restored. It costs nothing extra but requires a held-out validation set.\n\nData augmentation creates new training examples by applying label preserving transformations. For images this includes random crops, flips and color jitter, while for text it may involve round trip translation or synonym replacement. It is especially valuable when labeled data is scarce.\n\nBatch normalization has a mild regularizing effect because the statistics of each mini-batch add noise to the activations. Label smoothing replaces hard one-hot targets with softened ones, discouraging the network from becoming overconfident."
+   ]
+  },
+  {
+   "paper_id": "cnn",
+   "title": "Convolutional Networks for Image Classification",
+   "authors": [
+    "F. Sample"
+   ],
+   "pages": [
+    "A convolutional layer slides small learnable filters across an image and computes a dot product at each location. Because the same filter weights are reused at every position, the layer has far fewer parameters than a fully connected layer and detects a pattern wherever it appears.\n\nEarly layers tend to respond to edges and simple textures, while deeper layers combine these into parts and eventually whole objects. This hierarchy of features emerges from training and is one reason convolutional networks work well on natural images.\n\nPooling layers summarize small neighborhoods, most commonly by taking the maximum. Max pooling reduces the spatial resolution of the feature maps and gives a small amount of invariance to translations of the input.",
+    "Deep networks became easier to train with residual blocks, which add the input of a block to its output. The shortcut lets the block learn a correction to the identity function, so very deep models with over a hundred layers could be optimized successfully.\n\nTransfer learning reuses a network pretrained on a large dataset such as ImageNet. The final classification layer is replaced to match the new classes, and either only that layer or the whole network is fine tuned on the smaller target dataset.\n\nCommon evaluation metrics for classification are top-1 accuracy and top-5 accuracy. Top-5 accuracy counts a prediction as correct when the true class appears among the five highest-scoring classes."
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q01",
+   "question": "Why can the passage embeddings be precomputed in a dual encoder retriever?",
+   "paper_id": "dpr",
+   "evidence": [
+    "passage vectors do not depend on the query"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q02",
+   "question": "Where do the negative examples come from during contrastive training of the retriever without extra cost?",
+   "paper_id": "dpr",
+   "evidence": [
+    "negatives for free"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q03",
+   "question": "What do very large collections use instead of brute-force search?",
+   "paper_id": "dpr",
+   "evidence": [
+    "approximate indexes such as hnsw graphs"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q04",
+   "question": "What weakness do embedding-based retrievers have with names and identifiers?",
+   "paper_id": "dpr",
+   "evidence": [
+    "rare entity names and exact identifiers"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q05",
+   "question": "What is the downside of making chunks too long?",
+   "paper_id": "dpr",
+   "evidence": [
+    "passages that are too long dilute the meaning of the embedding"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q06",
+   "question": "Why are attention scores divided by the square root of the key size?",
+   "paper_id": "attn",
+   "evidence": [
+    "keeps the scores from growing large"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q07",
+   "question": "How does the model know the order of the tokens given that attention ignores it?",
+   "paper_id": "attn",
+   "evidence": [
+    "adds fixed sinusoidal encodings to the token embeddings"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q08",
+   "question": "What is the benefit of having several attention heads?",
+   "paper_id": "attn",
+   "evidence": [
+    "different heads can specialize in different relations"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q09",
+   "question": "Why does processing very long inputs become expensive?",
+   "paper_id": "attn",
+   "evidence": [
+    "grows quadratically with sequence length"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q10",
+   "question": "What role do skip connections play in deep transformer stacks?",
+   "paper_id": "attn",
+   "evidence": [
+    "lets gradients flow directly through deep stacks"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q11",
+   "question": "How can you tell from the loss curves that a model is overfitting?",
+   "paper_id": "reg",
+   "evidence": [
+    "growing gap between training loss"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q12",
+   "question": "What happens to dropout at inference time?",
+   "paper_id": "reg",
+   "evidence": [
+    "all units are active and activations are rescaled"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q13",
+   "question": "What is the patience parameter in early stopping?",
+   "paper_id": "reg",
+   "evidence": [
+    "called the patience"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q14",
+   "question": "Which transformations are used to augment text data?",
+   "paper_id": "reg",
+   "evidence": [
+    "synonym replacement"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q15",
+   "question": "Why does weight decay tend to help generalization?",
+   "paper_id": "reg",
+   "evidence": [
+    "smaller weights give smoother functions"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q16",
+   "question": "Why do convolutional layers need fewer parameters than dense layers?",
+   "paper_id": "cnn",
+   "evidence": [
+    "same filter weights are reused at every position"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q17",
+   "question": "What do the first layers of a convolutional network detect?",
+   "paper_id": "cnn",
+   "evidence": [
+    "early layers tend to respond to edges and simple textures"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q18",
+   "question": "How is transfer learning applied when the new task has different classes?",
+   "paper_id": "cnn",
+   "evidence": [
+    "final classification layer is replaced to match the new classes"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q19",
+   "question": "What does top-5 accuracy measure?",
+   "paper_id": "cnn",
+   "evidence": [
+    "counts a prediction as correct when the true class appears"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "q20",
+   "question": "What does a residual block let the layers learn?",
+   "paper_id": "cnn",
+   "evidence": [
+    "learn a correction to the identity function"
+   ],
+   "answerable": true
+  },
+  {
+   "id": "u01",
+   "question": "Which optimizer and learning rate were used in the experiments section?",
+   "paper_id": null,
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "u02",
+   "question": "What is the carbon footprint of training these models?",
+   "paper_id": null,
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "u03",
+   "question": "Who won the 2022 FIFA World Cup?",
+   "paper_id": null,
+   "evidence": [],
+   "answerable": false
+  },
+  {
+   "id": "u04",
+   "question": "How does reinforcement learning from human feedback work?",
+   "paper_id": null,
+   "evidence": [],
+   "answerable": false
+  }
+ ]
+}

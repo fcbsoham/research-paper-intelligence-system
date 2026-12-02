@@ -1,0 +1,292 @@
+{
+ "meta": {
+  "embedder": "test/hashing-embedder",
+  "chunk_size": 350,
+  "chunk_overlap": 50,
+  "lexical_weight": 0.0,
+  "min_score": 0.2,
+  "dataset_sha256": "293d0ed7e687",
+  "n_answerable": 20,
+  "n_unanswerable": 4,
+  "n_chunks": 24,
+  "created": "2026-11-24T06:23:17+00:00"
+ },
+ "metrics": {
+  "1": {
+   "precision": 0.55,
+   "recall": 0.55,
+   "mrr": 0.55,
+   "ndcg": 0.6,
+   "paper_hit": 0.7
+  },
+  "3": {
+   "precision": 0.26666666666666666,
+   "recall": 0.8,
+   "mrr": 0.6666666666666667,
+   "ndcg": 0.6155604016301327,
+   "paper_hit": 0.95
+  },
+  "5": {
+   "precision": 0.19,
+   "recall": 0.95,
+   "mrr": 0.7016666666666667,
+   "ndcg": 0.5799479101258858,
+   "paper_hit": 1.0
+  },
+  "10": {
+   "precision": 0.095,
+   "recall": 0.95,
+   "mrr": 0.7016666666666667,
+   "ndcg": 0.6121305767932268,
+   "paper_hit": 1.0
+  }
+ },
+ "abstention": {
+  "answerable_pass_rate": 0.95,
+  "unanswerable_abstention_rate": 0.0,
+  "mean_top1_score_answerable": 0.37449893578886984,
+  "mean_top1_score_unanswerable": 0.3876042552292347
+ },
+ "per_question": [
+  {
+   "id": "q01",
+   "first_relevant_rank": 1,
+   "top1_score": 0.417,
+   "retrieved": [
+    "b1534c04d6323dfb:1",
+    "b1534c04d6323dfb:2",
+    "7788223882223a37:0",
+    "b1534c04d6323dfb:4",
+    "06e00b024973f899:2"
+   ]
+  },
+  {
+   "id": "q02",
+   "first_relevant_rank": 2,
+   "top1_score": 0.4922,
+   "retrieved": [
+    "7788223882223a37:1",
+    "b1534c04d6323dfb:2",
+    "ebd6955846ce73ca:5",
+    "06e00b024973f899:2",
+    "06e00b024973f899:3"
+   ]
+  },
+  {
+   "id": "q03",
+   "first_relevant_rank": 1,
+   "top1_score": 0.2089,
+   "retrieved": [
+    "b1534c04d6323dfb:3",
+    "ebd6955846ce73ca:1",
+    "06e00b024973f899:1",
+    "7788223882223a37:4",
+    "7788223882223a37:1"
+   ]
+  },
+  {
+   "id": "q04",
+   "first_relevant_rank": 1,
+   "top1_score": 0.3556,
+   "retrieved": [
+    "b1534c04d6323dfb:4",
+    "b1534c04d6323dfb:0",
+    "06e00b024973f899:3",
+    "ebd6955846ce73ca:5",
+    "06e00b024973f899:1"
+   ]
+  },
+  {
+   "id": "q05",
+   "first_relevant_rank": 2,
+   "top1_score": 0.5062,
+   "retrieved": [
+    "7788223882223a37:1",
+    "b1534c04d6323dfb:5",
+    "06e00b024973f899:2",
+    "7788223882223a37:5",
+    "ebd6955846ce73ca:2"
+   ]
+  },
+  {
+   "id": "q06",
+   "first_relevant_rank": 1,
+   "top1_score": 0.5637,
+   "retrieved": [
+    "7788223882223a37:1",
+    "06e00b024973f899:2",
+    "7788223882223a37:0",
+    "b1534c04d6323dfb:2",
+    "06e00b024973f899:3"
+   ]
+  },
+  {
+   "id": "q07",
+   "first_relevant_rank": 1,
+   "top1_score": 0.5398,
+   "retrieved": [
+    "7788223882223a37:3",
+    "7788223882223a37:1",
+    "06e00b024973f899:2",
+    "ebd6955846ce73ca:3",
+    "ebd6955846ce73ca:2"
+   ]
+  },
+  {
+   "id": "q08",
+   "first_relevant_rank": 4,
+   "top1_score": 0.3797,
+   "retrieved": [
+    "7788223882223a37:1",
+    "06e00b024973f899:2",
+    "7788223882223a37:5",
+    "7788223882223a37:2",
+    "06e00b024973f899:4"
+   ]
+  },
+  {
+   "id": "q09",
+   "first_relevant_rank": 4,
+   "top1_score": 0.1259,
+   "retrieved": [
+    "06e00b024973f899:4",
+    "7788223882223a37:4",
+    "b1534c04d6323dfb:4",
+    "7788223882223a37:5",
+    "7788223882223a37:2"
+   ]
+  },
+  {
+   "id": "q10",
+   "first_relevant_rank": 1,
+   "top1_score": 0.2025,
+   "retrieved": [
+    "7788223882223a37:4",
+    "ebd6955846ce73ca:4",
+    "b1534c04d6323dfb:1",
+    "ebd6955846ce73ca:3",
+    "7788223882223a37:0"
+   ]
+  },
+  {
+   "id": "q11",
+   "first_relevant_rank": 5,
+   "top1_score": 0.4166,
+   "retrieved": [
+    "7788223882223a37:1",
+    "b1534c04d6323dfb:4",
+    "7788223882223a37:0",
+    "7788223882223a37:3",
+    "ebd6955846ce73ca:0"
+   ]
+  },
+  {
+   "id": "q12",
+   "first_relevant_rank": 1,
+   "top1_score": 0.2771,
+   "retrieved": [
+    "ebd6955846ce73ca:1",
+    "06e00b024973f899:3",
+    "ebd6955846ce73ca:2",
+    "b1534c04d6323dfb:3",
+    "06e00b024973f899:0"
+   ]
+  },
+  {
+   "id": "q13",
+   "first_relevant_rank": 1,
+   "top1_score": 0.3514,
+   "retrieved": [
+    "ebd6955846ce73ca:3",
+    "7788223882223a37:1",
+    "b1534c04d6323dfb:2",
+    "06e00b024973f899:4",
+    "b1534c04d6323dfb:0"
+   ]
+  },
+  {
+   "id": "q14",
+   "first_relevant_rank": 3,
+   "top1_score": 0.2433,
+   "retrieved": [
+    "06e00b024973f899:3",
+    "ebd6955846ce73ca:2",
+    "ebd6955846ce73ca:4",
+    "b1534c04d6323dfb:5",
+    "ebd6955846ce73ca:1"
+   ]
+  },
+  {
+   "id": "q15",
+   "first_relevant_rank": 1,
+   "top1_score": 0.2402,
+   "retrieved": [
+    "ebd6955846ce73ca:2",
+    "06e00b024973f899:1",
+    "ebd6955846ce73ca:0",
+    "ebd6955846ce73ca:1",
+    "06e00b024973f899:3"
+   ]
+  },
+  {
+   "id": "q16",
+   "first_relevant_rank": 2,
+   "top1_score": 0.2062,
+   "retrieved": [
+    "06e00b024973f899:1",
+    "06e00b024973f899:0",
+    "b1534c04d6323dfb:1",
+    "b1534c04d6323dfb:4",
+    "06e00b024973f899:3"
+   ]
+  },
+  {
+   "id": "q17",
+   "first_relevant_rank": null,
+   "top1_score": 0.3838,
+   "retrieved": [
+    "06e00b024973f899:2",
+    "06e00b024973f899:3",
+    "7788223882223a37:1",
+    "7788223882223a37:0",
+    "b1534c04d6323dfb:5"
+   ]
+  },
+  {
+   "id": "q18",
+   "first_relevant_rank": 2,
+   "top1_score": 0.4248,
+   "retrieved": [
+    "7788223882223a37:2",
+    "06e00b024973f899:4",
+    "ebd6955846ce73ca:3",
+    "ebd6955846ce73ca:4",
+    "ebd6955846ce73ca:0"
+   ]
+  },
+  {
+   "id": "q19",
+   "first_relevant_rank": 1,
+   "top1_score": 0.6964,
+   "retrieved": [
+    "06e00b024973f899:5",
+    "ebd6955846ce73ca:4",
+    "b1534c04d6323dfb:1",
+    "b1534c04d6323dfb:0",
+    "ebd6955846ce73ca:5"
+   ]
+  },
+  {
+   "id": "q20",
+   "first_relevant_rank": 1,
+   "top1_score": 0.4588,
+   "retrieved": [
+    "06e00b024973f899:3",
+    "7788223882223a37:1",
+    "7788223882223a37:0",
+    "b1534c04d6323dfb:0",
+    "06e00b024973f899:4"
+   ]
+  }
+ ]
+}

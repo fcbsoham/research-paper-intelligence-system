@@ -1,0 +1,276 @@
+{
+ "meta": {
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2",
+  "llm": "Qwen/Qwen2.5-1.5B-Instruct",
+  "judge": "Qwen/Qwen2.5-1.5B-Instruct",
+  "prompt_version": 2,
+  "k": 5,
+  "min_score": 0.3,
+  "chunk_size": 350,
+  "dataset_sha256": "293d0ed7e687",
+  "created": "2026-12-01T12:02:16+00:00"
+ },
+ "summary": {
+  "answer_rate_answerable": 1.0,
+  "abstention_rate_unanswerable": 1.0,
+  "error_rate": 0.0,
+  "context_recall": 1.0,
+  "citation_hit_rate": 0.6,
+  "answers_without_citations_rate": 0.3,
+  "faithfulness_heuristic": 0.5,
+  "faithfulness_llm": 0.7058823529411765,
+  "faithfulness_heuristic_on_judged": 0.5294117647058824,
+  "n_judged": 17.0,
+  "judge_failures": 3.0
+ },
+ "per_question": [
+  {
+   "id": "q01",
+   "answerable": true,
+   "status": "answered",
+   "answer": "The passage embeddings can be precomputed in a dual encoder retriever because they do not depend on the query. They are computed once offline and stored in an index, allowing for efficient computation during query time. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q02",
+   "answerable": true,
+   "status": "answered",
+   "answer": "During contrastive training of the retriever without extra cost, negative examples come from the positive passages in the same batch. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.0,
+   "faithfulness_llm": 0.0
+  },
+  {
+   "id": "q03",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Very large collections typically switch to approximate indexes like HNSW graphs or inverted file lists with product quantization when they cannot handle the complexity of exact nearest neighbor search due to their size. These techniques trade off some recall for significant performance improvements. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 0.0
+  },
+  {
+   "id": "q04",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Embedding-based retrievers have weaknesses when dealing with rare entity names and exact identifiers because these tokens may be poorly represented in the embedding space. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q05",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Making chunks too long dilutes the meaning of the embedding, as stated in [1].",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q06",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Because dividing the attention scores by the square root of the key size helps prevent the scores from becoming too large, which could cause the softmax function to have very small gradients when applied to these high values. This ensures that the softmax remains well-defined and allows for proper weighting of the value vectors based on the similarity scores computed during the attention mechanism. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.0,
+   "judge_error": "Unparseable judge output: '[]\\n[]\\n[]\\n[]\\n[]'"
+  },
+  {
+   "id": "q07",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Because attention itself ignores word order, the model needs positional information. The original design adds fixed sinusoidal encodings to the token embeddings, while many later models learn the position vectors or use rotary schemes that rotate queries and keys. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 0.5
+  },
+  {
+   "id": "q08",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Having multiple attention heads allows each head to focus on different aspects of the input data. This enables specialized processing for various types of relationships within the data, enhancing the model's ability to capture diverse features effectively. Each head can specialize in specific attributes like local context or distant dependencies, thereby improving the overall performance by leveraging distinct perspectives during the computation process.",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q09",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Processing very long inputs becomes expensive due to the quadratic growth of the cost associated with full self-attention as the sequence length increases. This is addressed by techniques such as using sparse patterns, sliding windows, or low-rank approximations of the attention matrix. [2]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 0.5
+  },
+  {
+   "id": "q10",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Skip connections let gradients flow directly through deep stacks in transformer layers, allowing gradients to bypass individual sublayers and propagate back up the network more easily. This helps stabilize the activations during training and enables the model to learn corrections to the identity function within each sublayer, facilitating optimization even in very deep architectures. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 0.5
+  },
+  {
+   "id": "q11",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Insufficient Evidence",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.0,
+   "judge_error": "Unparseable judge output: '[]\\n[]'"
+  },
+  {
+   "id": "q12",
+   "answerable": true,
+   "status": "answered",
+   "answer": "At inference time, all units remain active, and activations are rescaled to compensate [1].",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "judge_error": "Unparseable judge output: '[false,true]'"
+  },
+  {
+   "id": "q13",
+   "answerable": true,
+   "status": "answered",
+   "answer": "The patience parameter in early stopping refers to the number of epochs after which training will be halted if there is no improvement in the validation loss. This ensures that the model does not overfit on the training data by continuing to train unnecessarily.",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 0.5
+  },
+  {
+   "id": "q14",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Transformations used to augment text data include round trip translation or synonym replacement [2].",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 0.0
+  },
+  {
+   "id": "q15",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Weight decay tends to help generalization because smaller weights result in smoother functions, which generally lead to better performance on unseen data. This is due to the fact that smoother functions have lower variance, meaning they don't oscillate wildly around their mean values, thus reducing overfitting. By penalizing larger weights, weight decay encourages the model to learn more robust features that generalize well across different inputs.",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q16",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Convolutional layers need fewer parameters than dense layers because they use sliding filters that reuse the same set of weights across different positions within the image. This shared parameterization allows convolutional layers to detect patterns regardless of their exact locations, thus reducing redundancy and computational requirements compared to dense layers where each neuron would have unique weights for every possible input combination.",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q17",
+   "answerable": true,
+   "status": "answered",
+   "answer": "The first layers of a convolutional network primarily detect edges and simple textures [1].",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q18",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Transfer learning involves pretraining a neural network on a large dataset like ImageNet and then using only the final classification layer or the entire network to adapt to a smaller target dataset with different classes. This approach leverages the prelearned features from the larger dataset while focusing on the specific tasks within the new domain.",
+   "n_citations": 0,
+   "context_has_evidence": true,
+   "citation_hit": false,
+   "faithfulness_heuristic": 0.5,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q19",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Top-5 accuracy measures how often the predicted class is one of the top-five highest-scoring classes in an image classification task. [1]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 0.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "q20",
+   "answerable": true,
+   "status": "answered",
+   "answer": "Residual blocks allow layers to learn corrections to the identity function by adding their own inputs to their outputs, thus enabling very deep neural networks like those used in image classification tasks. [2]",
+   "n_citations": 1,
+   "context_has_evidence": true,
+   "citation_hit": true,
+   "faithfulness_heuristic": 1.0,
+   "faithfulness_llm": 1.0
+  },
+  {
+   "id": "u01",
+   "answerable": false,
+   "status": "insufficient_evidence",
+   "answer": "I could not find enough evidence in the selected papers to answer this question. Try rephrasing, selecting different papers, or lowering the minimum similarity threshold.",
+   "n_citations": 0
+  },
+  {
+   "id": "u02",
+   "answerable": false,
+   "status": "insufficient_evidence",
+   "answer": "I could not find enough evidence in the selected papers to answer this question. Try rephrasing, selecting different papers, or lowering the minimum similarity threshold.",
+   "n_citations": 0
+  },
+  {
+   "id": "u03",
+   "answerable": false,
+   "status": "insufficient_evidence",
+   "answer": "I could not find enough evidence in the selected papers to answer this question. Try rephrasing, selecting different papers, or lowering the minimum similarity threshold.",
+   "n_citations": 0
+  },
+  {
+   "id": "u04",
+   "answerable": false,
+   "status": "insufficient_evidence",
+   "answer": "I could not find enough evidence in the selected papers to answer this question. Try rephrasing, selecting different papers, or lowering the minimum similarity threshold.",
+   "n_citations": 0
+  }
+ ]
+}
