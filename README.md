@@ -46,7 +46,7 @@ flowchart LR
 Requires Python 3.11+ (developed on 3.12). No GPU needed.
 
 ```bash
-git clone <https://github.com/fcbsoham/research-paper-intelligence-system> && cd research-paper-intelligence
+git clone https://github.com/fcbsoham/research-paper-intelligence-system && cd research-paper-intelligence
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 cp .env.example .env                                    # then set HF_TOKEN (free: huggingface.co/settings/tokens)
